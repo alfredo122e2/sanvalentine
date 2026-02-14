@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Museo de San Valentín - Galería de Cuadros</title>
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5e6e6; /* fondo cálido de pared */
+      color: #4a2c2c;
+      min-height: 100vh;
+    }
+
+    /* Navegación */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(240, 220, 220, 0.8);
+      backdrop-filter: blur(5px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: #b34545;
+      text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #8b3a3a;
+      font-weight: 500;
+      transition: color 0.3s;
+      font-size: 1.1rem;
+    }
+
+    .nav-links a:hover {
+      color: #ff4d4d;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1473163928189-364b2c4e1135?w=1200') center/cover no-repeat;
+      color: white;
+    }
+
+    .hero h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 4px 4px 8px rgba(0,0,0,0.5);
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .entrar-btn {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      padding: 1rem 3rem;
+      font-size: 1.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+      transition: transform 0.2s;
+      font-family: 'Dancing Script', cursive;
+      border: 2px solid white;
+    }
+
+    .entrar-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Galería - estilo museo con cuadros colgados */
+    .gallery {
+      max-width: 1300px;
+      margin: 100px auto 2rem;
+      padding: 2rem;
+      background: #e8d6d0; /* color pared */
+      border-radius: 30px 30px 0 0;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .gallery h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.5rem;
+      color: #5e3a3a;
+      text-align: center;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+    }
+
+    .gallery-sub {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #7a4c4c;
+      margin-bottom: 3rem;
+      font-style: italic;
+    }
+
+    /* Cuadrícula de cuadros */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+
+    /* Marco de cuadro */
+    .frame {
+      background: #faf0e6; /* color marfil claro como marco */
+      padding: 1.2rem 1.2rem 2rem 1.2rem;
+      border-radius: 8px 8px 12px 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3), 0 0 0 2px #dbb88c, 0 0 0 5px #b89b7a;
+      transform: rotate(0deg);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      position: relative;
+      background: #f5e8d9; /* madera clara */
+      border-bottom: 8px solid #c9ae8b; /* sombra de marco */
+    }
+
+    /* Efecto de cuadro colgado: cuerda o alambre */
+    .frame::before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 30px;
+      background: #aaa;
+      border-radius: 2px;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+      z-index: 5;
+    }
+
+    /* Adorno de cuerda / nudo */
+    .frame::after {
+      content: '';
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      background: #8b6b4d;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      z-index: 6;
+    }
+
+    /* Variación en la rotación para algunos cuadros (efecto natural) */
+    .frame:nth-child(odd) {
+      transform: rotate(-0.5deg);
+    }
+    .frame:nth-child(even) {
+      transform: rotate(0.8deg);
+    }
+    .frame:nth-child(3n) {
+      transform: rotate(1.2deg);
+    }
+
+    .frame:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 0 2px #e6c9a8, 0 0 0 5px #ccb091;
+      z-index: 10;
+    }
+
+    .frame img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #dbb48b;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    /* Pie del cuadro (etiqueta con texto) */
+    .frame-caption {
+      text-align: center;
+      margin-top: 1rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.2rem;
+      color: #4d2e2e;
+      font-weight: 600;
+      background: rgba(255,255,240,0.7);
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      display: inline-block;
+      width: auto;
+      margin-left: auto;
+      margin-right: auto;
+      border: 1px solid #c9a287;
+    }
+
+    /* Corazón superpuesto (como detalle) */
+    .frame .heart-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 107, 107, 0.9);
+      color: white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      border: 2px solid white;
+      transition: 0.2s;
+      z-index: 20;
+    }
+
+    .frame .heart-badge:hover {
+      transform: scale(1.2);
+      background: #ff4d4d;
+    }
+
+    /* Sección corazones diarios (igual que antes) */
+    .daily-hearts {
+      background: rgba(245, 225, 220, 0.8);
+      backdrop-filter: blur(5px);
+      border-radius: 50px;
+      padding: 2rem;
+      margin: 3rem auto;
+      max-width: 600px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .daily-hearts h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: #a13d3d;
+      margin-bottom: 1rem;
+    }
+
+    .hearts-container {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      font-size: 3rem;
+    }
+
+    .heart-day {
+      cursor: pointer;
+      transition: transform 0.2s, color 0.2s;
+      color: #ccc;
+    }
+
+    .heart-day.active {
+      color: #ff4d4d;
+    }
+
+    .heart-day:hover {
+      transform: scale(1.2);
+    }
+
+    .heart-message {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #d44e4e;
+      min-height: 2rem;
+    }
+
+    /* MODAL REDISEÑADO: imagen izquierda, carta derecha */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      background: rgba(255, 240, 230, 0.2);
+      backdrop-filter: blur(20px);
+      border-radius: 40px;
+      max-width: 1000px;
+      width: 90%;
+      border: 3px solid rgba(255, 200, 200, 0.5);
+      box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+      overflow: hidden;
+      color: #4a2c2c;
+    }
+
+    .modal-left {
+      flex: 1 1 300px;
+      background: #3e2a22; /* fondo oscuro para resaltar imagen */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal-left img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      border-radius: 30px;
+      border: 5px solid #ffdbaf;
+      box-shadow: 0 10px 30px black;
+    }
+
+    .modal-right {
+      flex: 1 1 300px;
+      padding: 2.5rem;
+      background: rgba(255, 245, 235, 0.3);
+      backdrop-filter: blur(10px);
+      color: #2c1c1c;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: 'Dancing Script', cursive;
+      border-left: 2px dashed #ffaaaa;
+    }
+
+    .modal-right h2 {
+      font-size: 2.8rem;
+      color: #ffefd1;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #ffa07a;
+      padding-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .modal-right .dedication-text {
+      font-size: 1.6rem;
+      line-height: 1.5;
+      white-space: pre-line;
+      font-family: 'Poppins', sans-serif;
+      font-style: italic;
+      background: rgba(255, 250, 240, 0.2);
+      padding: 1.5rem;
+      border-radius: 30px;
+      border-left: 6px solid #ff9e9e;
+      max-height: 400px;
+      overflow-y: auto;
+      color: #fff0e0;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 3rem;
+      color: white;
+      cursor: pointer;
+      background: rgba(0,0,0,0.4);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      z-index: 1100;
+    }
+
+    .close-modal:hover {
+      background: rgba(150, 30, 30, 0.8);
+      transform: scale(1.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .grid { gap: 1.5rem; }
+      .frame { padding: 0.8rem 0.8rem 1.5rem; }
+      .frame img { height: 200px; }
+      
+      .modal-content {
+        flex-direction: column;
+      }
+      .modal-right {
+        border-left: none;
+        border-top: 2px dashed #ffaaaa;
+      }
+      .modal-right h2 {
+        font-size: 2.2rem;
+      }
+      .modal-right .dedication-text {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Museum of Us 💕</div>
+    <div class="nav-links">
+      <a href="#" id="nav-home">Inicio</a>
+      <a href="#" id="nav-expo">Exposición</a>
+      <a href="#" id="nav-hearts">Corazones</a>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero">
+    <h1>Nuestro Museo de Amor</h1>
+    <p>Nuestra historia en un solo lugar</p>
+    <p class="cutest">Entrar a nuestra historia❤️💋</p>
+    <button class="entrar-btn" id="entrar-btn">Entrar</button>
+  </section>
+
+  <section id="gallery" class="gallery hidden">
+    <h2>Nuestra exposición</h2>
+    <div class="gallery-sub">"Cada cuadro guarda un momento que jamás quiero olvidar contigo."</div>
+    <div class="grid" id="gallery-grid">
+      <!-- Los cuadros se generarán con JS -->
+    </div>
+
+    <div class="daily-hearts" id="daily-hearts">
+      <h3>❤️  Presiona un corazón cada día  ❤️</h3>
+      <div class="hearts-container">
+        <i class="heart-day far fa-heart" data-id="1"></i>
+        <i class="heart-day far fa-heart" data-id="2"></i>
+        <i class="heart-day far fa-heart" data-id="3"></i>
+        <i class="heart-day far fa-heart" data-id="4"></i>
+        <i class="heart-day far fa-heart" data-id="5"></i>
+      </div>
+      <div class="heart-message" id="heart-message"></div>
+    </div>
+  </section>
+
+  <!-- MODAL con imagen izquierda y carta derecha -->
+  <div id="modal" class="modal">
+    <span class="close-modal" id="close-modal">&times;</span>
+    <div class="modal-content">
+      <div class="modal-left">
+        <img id="modal-image" src="" alt="Recuerdo">
+      </div>
+      <div class="modal-right">
+        <h2 id="modal-title">Carta de amor</h2>
+        <div id="modal-dedication" class="dedication-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Datos de la galería con los textos que proporcionaste
+      const galleryData = [
+        {
+ img: '1.jpeg',
+ label: 'El inicio de nuestra historia',
+ dedication: 'Aquel momento en que nuestras miradas coincidieron marcó el comienzo de algo que jamás imaginé tan hermoso. Desde ese día supe que mi vida empezaba a cambiar, porque tú llegabas a ella.'
+},
+{
+ img: '2.jpeg',
+ label: 'Sonrisas que iluminan mis días',
+ dedication: 'Cada vez que sonríes siento que el mundo se vuelve más ligero. Tus sonrisas tienen el poder de alegrar mis días incluso cuando todo parece difícil.'
+},
+{
+ img: '3.jpeg',
+ label: 'Nuestro pequeño infinito',
+ dedication: 'Tal vez el tiempo avance y muchas cosas cambien, pero lo que siento por ti crece cada día. Contigo descubrí que el amor verdadero no se mide en tiempo, sino en momentos compartidos.'
+},
+{
+ img: '4.jpeg',
+ label: 'Mi lugar favorito',
+ dedication: 'He entendido que mi lugar favorito no es una ciudad ni un paisaje, mi lugar favorito siempre será donde estés tú, porque a tu lado todo tiene sentido.'
+},
+{
+ img: '5.jpeg',
+ label: 'Momentos que guardo en el alma',
+ dedication: 'Cada fotografía nuestra es un recuerdo que atesoro profundamente, porque en cada una de ellas vive un instante que jamás quiero olvidar.'
+},
+{
+ img: '6.jpeg',
+ label: 'La calma que encontré en ti',
+ dedication: 'Entre tantas vueltas que da la vida, tú llegaste para darme tranquilidad, apoyo y un amor que me hace sentir más fuerte cada día.'
+},
+{
+ img: '7.jpeg',
+ label: 'El destino tenía tu nombre',
+ dedication: 'Tal vez no sabía cuándo ni cómo, pero en algún momento el destino decidió que nuestros caminos se cruzaran, y hoy agradezco cada segundo que eso hizo posible.'
+},
+{
+ img: '8.jpeg',
+ label: 'Risas que quiero repetir siempre',
+ dedication: 'No importa el lugar ni el momento, contigo cualquier instante se vuelve divertido, especial y digno de recordar para siempre.'
+},
+{
+ img: '9.jpeg',
+ label: 'Promesas silenciosas',
+ dedication: 'Sin decir muchas palabras, cada abrazo tuyo me recuerda que estamos construyendo algo real, algo que vale la pena cuidar todos los días.'
+},
+{
+ img: '10.jpeg',
+ label: 'Nuestra historia continúa',
+ dedication: 'Este museo guarda nuestros recuerdos, pero lo más bonito es que nuestra historia aún sigue escribiéndose, y quiero seguir viviéndola siempre contigo.'
+}
+  
+      ];
+
+      const hero = document.getElementById('hero');
+      const gallery = document.getElementById('gallery');
+      const entrarBtn = document.getElementById('entrar-btn');
+      const navHome = document.getElementById('nav-home');
+      const navExpo = document.getElementById('nav-expo');
+      const navHearts = document.getElementById('nav-hearts');
+      const galleryGrid = document.getElementById('gallery-grid');
+      const modal = document.getElementById('modal');
+      const modalImg = document.getElementById('modal-image');
+      const modalDedication = document.getElementById('modal-dedication');
+      const modalTitle = document.getElementById('modal-title');
+      const closeModal = document.getElementById('close-modal');
+      const heartMessage = document.getElementById('heart-message');
+
+      // Renderizar galería con marcos
+      function renderGallery() {
+        galleryGrid.innerHTML = '';
+        galleryData.forEach((item, index) => {
+          const frame = document.createElement('div');
+          frame.className = 'frame';
+          frame.dataset.index = index;
+
+          // Extraer primera línea para el caption (opcional)
+          const firstLine = item.dedication.split('.')[0];
+          const caption = firstLine.length > 30 ? firstLine.substring(0,30)+'…' : firstLine;
+
+          frame.innerHTML = `
+            <img src="${item.img}" alt="Cuadro de amor">
+            <div class="frame-caption">${caption}</div>
+            <div class="heart-badge"><i class="fas fa-heart"></i></div>
+          `;
+
+          // Evento para abrir modal al hacer clic en el marco (excepto si es en el corazón)
+          frame.addEventListener('click', (e) => {
+            if (e.target.closest('.heart-badge')) return;
+            openModal(index);
+          });
+
+          // Evento para el corazón (puede ser personalizado)
+          const heartBadge = frame.querySelector('.heart-badge');
+          heartBadge.addEventListener('click', (e) => {
+            e.stopPropagation();
+            alert('❤️ Este recuerdo siempre será especial para nosotros.');
+          });
+
+          galleryGrid.appendChild(frame);
+        });
+      }
+
+      function openModal(index) {
+        const item = galleryData[index];
+        modalImg.src = item.img;
+        modalDedication.textContent = item.dedication;
+        modalTitle.textContent = item.label;
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModalFunc() {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+
+      closeModal.addEventListener('click', closeModalFunc);
+      window.addEventListener('click', (e) => {
+        if (e.target === modal) closeModalFunc();
+      });
+
+      // Navegación
+      function showHero() {
+        hero.classList.remove('hidden');
+        gallery.classList.add('hidden');
+      }
+
+      function showGallery() {
+        hero.classList.add('hidden');
+        gallery.classList.remove('hidden');
+        gallery.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      entrarBtn.addEventListener('click', showGallery);
+      navHome.addEventListener('click', (e) => { e.preventDefault(); showHero(); });
+      navExpo.addEventListener('click', (e) => { e.preventDefault(); showGallery(); });
+      navHearts.addEventListener('click', (e) => {
+        e.preventDefault();
+        showGallery();
+        setTimeout(() => document.getElementById('daily-hearts').scrollIntoView({ behavior: 'smooth' }), 300);
+      });
+
+      // Corazones diarios (localStorage)
+      const heartDays = document.querySelectorAll('.heart-day');
+      const today = new Date().toDateString();
+
+      heartDays.forEach(heart => {
+        const id = heart.dataset.id;
+        const stored = localStorage.getItem(`heartDay_${id}`);
+        if (stored === today) {
+          heart.classList.remove('far');
+          heart.classList.add('fas', 'active');
+        }
+      });
+
+      heartDays.forEach(heart => {
+        heart.addEventListener('click', () => {
+          const id = heart.dataset.id;
+          if (localStorage.getItem(`heartDay_${id}`) === today) {
+            heartMessage.textContent = '💔 Ya lo hiciste hoy. Vuelve mañana.';
+            return;
+          }
+          localStorage.setItem(`heartDay_${id}`, today);
+          heart.classList.remove('far');
+          heart.classList.add('fas', 'active');
+          heartMessage.textContent = '❤️ ¡Corazón enviado! Gracias por tu amor.';
+        });
+      });
+
+      renderGallery();
+    })();
+  </script>
+</body>
+</html>
